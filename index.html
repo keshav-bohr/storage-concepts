@@ -81,15 +81,17 @@ main.gl>section:not(#gloss):not(#cxsec),main.gl>.two,main.gl>.check{display:none
 .cxbar input[type=search]{font:inherit;flex:1 1 240px;max-width:420px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
 .cxbar select{font:inherit;font-size:15px;padding:9px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);max-width:100%}
 #cxcount{color:var(--muted);margin:14px 0 8px;max-width:72ch} .cxgroup{margin:26px 0 10px}
-.cxrow{border-top:1px solid var(--line);scroll-margin-top:12px;content-visibility:auto;contain-intrinsic-size:auto 52px} .cxrow:first-child{border-top:0} .cxrow[open]{content-visibility:visible}
-.cxrow summary{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) auto;gap:4px 20px;padding:12px 18px;align-items:baseline;list-style:none} .cxrow summary::-webkit-details-marker{display:none}
-.cxrow summary:hover{background:var(--sunk)} .cxrow[open]>summary{background:var(--sunk)} .cxrow:first-child summary{border-radius:10px 10px 0 0}
+.cxitem{position:relative;border-top:1px solid var(--line)} .cxitem:first-child{border-top:0}
+.cxcopy{position:absolute;z-index:1;left:10px;top:8px;width:32px;height:32px;padding:7px;border:1px solid transparent;border-radius:6px;background:none;color:var(--muted);cursor:pointer} .cxcopy:hover{border-color:var(--line);background:var(--surface);color:var(--accent)} .cxcopy svg{display:block;width:16px;min-width:0;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round} .cxcopy .i2,.cxcopy.ok .i1{display:none} .cxcopy.ok .i2{display:inline;stroke-width:2} .cxcopy.ok{color:var(--accent)}
+.cxpre{font-weight:400;color:var(--muted)} .cxsr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.cxrow summary{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) auto;gap:4px 20px;padding:12px 18px 12px 50px;align-items:baseline;list-style:none} .cxrow summary::-webkit-details-marker{display:none}
+.cxrow summary:hover{background:var(--sunk)} .cxrow[open]>summary{background:var(--sunk)} .cxitem:first-child summary{border-radius:10px 10px 0 0}
 .cxname{font:600 14.5px/1.5 var(--mono);color:var(--accent);overflow-wrap:anywhere} .cxtags{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:flex-end;max-width:210px;text-align:right}
 .cxtag{color:var(--muted)} .kind.f{color:var(--fault)}
-.cxbody{padding:6px 18px 16px;font-size:15px} .cxbody p{margin:10px 0;max-width:76ch} .cxwarn{color:var(--fault);font-weight:600}
+.cxbody{padding:6px 18px 16px 50px;font-size:15px} .cxbody p{margin:10px 0;max-width:76ch} .cxwarn{color:var(--fault);font-weight:600}
 .cxargs{width:100%;border-collapse:collapse;margin:10px 0} .cxargs th{text-align:left;font-weight:600;color:var(--muted);padding:6px 14px 6px 0} .cxargs td{border-top:1px solid var(--line);padding:8px 14px 8px 0;vertical-align:top}
 .cxargs td:first-child{width:38%;overflow-wrap:anywhere} .cxargs th:last-child,.cxargs td:last-child{width:150px;padding-right:0} .cxflag{font:600 14px/1.5 var(--mono);margin-right:8px} .cxval{font:13.5px/1.5 var(--mono);color:var(--muted)} .cxreq{font-weight:600}
-@media (max-width:820px){.cxrow summary{grid-template-columns:1fr} .cxtags{justify-content:flex-start;text-align:left;max-width:none} .cxargs thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden} .cxargs tr{display:block;border-top:1px solid var(--line);padding:8px 0} .cxargs td,.cxargs td:first-child,.cxargs td:last-child{display:block;width:auto;border:0;padding:2px 0}}
+@media (max-width:820px){.cxcopy{left:4px;top:4px;width:40px;height:40px;padding:11px} .cxbody{padding-left:18px} .cxrow summary{grid-template-columns:1fr} .cxtags{justify-content:flex-start;text-align:left;max-width:none} .cxargs thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden} .cxargs tr{display:block;border-top:1px solid var(--line);padding:8px 0} .cxargs td,.cxargs td:first-child,.cxargs td:last-child{display:block;width:auto;border:0;padding:2px 0}}
 /* search and filters stay in view */
 @media (min-width:821px){nav{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0} nav h1,.lookup{flex:none} #tabs{position:relative;flex:1;min-height:0;overflow-y:auto;margin:0 -12px;padding:4px 12px 22px;border-top:1px solid var(--line)}}
 .gbar{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -6px;padding:12px 6px;border-bottom:1px solid var(--line)}
@@ -121,11 +123,14 @@ main.gl>section:not(#gloss):not(#cxsec),main.gl>.two,main.gl>.check{display:none
 <!-- CX-html start -->
   <section id="cxsec" class="only" hidden><div class="gbar cxbar"><label for="cxq">Search</label><input id="cxq" type="search" autocomplete="off" placeholder="For example: mkvolume, snapshot, -iops"><select id="cxcat" aria-label="Topic"><option value="">All topics</option></select><select id="cxkind" aria-label="What it does"><option value="">All kinds</option><option value="r">Only reads</option><option value="t">Tests or collects files</option><option value="w">Changes the system</option><option value="x">Can remove data or access</option></select><label class="gold"><input id="cxold" type="checkbox" checked> <span>Include old<span class="cxwide"> commands</span></span></label></div>
   <details class="card cxcommon"><summary>How to read this list, and the arguments most “ls” commands share</summary>
-    <p>Names follow a pattern: <code>ls</code> lists, <code>mk</code> makes, <code>ch</code> changes and <code>rm</code> removes. Commands that start with <code>satask</code> or <code>sainfo</code> are for service work, often on one node.</p>
+    <p>Names follow a pattern: <code>ls</code> lists, <code>mk</code> makes, <code>ch</code> changes and <code>rm</code> removes.</p>
+    <p>The grey word in front is the prefix. It tells you what kind of command it is:</p>
+    <dl><dt><code>svcinfo</code></dt><dd>Shows information about the whole system. Nearly always an <code>ls</code> command.</dd><dt><code>svctask</code></dt><dd>Does something on the whole system, such as making, changing or removing.</dd><dt><code>sainfo</code></dt><dd>Shows service information, often about one node.</dd><dt><code>satask</code></dt><dd>Does a service task, often on one node, for example <code>satask snap</code>.</dd></dl>
+    <p>Most of IBM’s examples for this version leave out <code>svcinfo</code> and <code>svctask</code>, and so do the other tabs here: <code>lsvdisk</code> is the same command as <code>svcinfo lsvdisk</code>. Type <code>sainfo</code> and <code>satask</code> as shown. For old commands, IBM says to include the prefix. The copy button copies the prefix too. Newer commands whose prefix IBM doesn’t show follow the pattern above, and the few with no clear prefix, such as <code>svcconfig</code>, are shown without one.</p>
     <p>An argument that starts with a dash is typed as shown. The grey text after it is what you fill in. A vertical bar (|) means “choose one”. A row with only grey text is a value that you type without a dash, usually at the end. “Not stated” means that IBM’s page doesn’t say whether you must give it.</p>
     <dl><dt><code>-delim</code></dt><dd>Puts the character you choose between columns, for example <code>lsvdisk -delim :</code>. Useful in scripts.</dd><dt><code>-nohdr</code></dt><dd>Leaves out the column headings.</dd><dt><code>-filtervalue</code></dt><dd>Shows only the matching rows, for example <code>lsvdisk -filtervalue status=online</code>.</dd><dt><code>-filtervalue?</code></dt><dd>Lists the columns that you can filter on.</dd></dl>
     <p>The explanations here are short versions in plain words. Limits, rules and which arguments can be combined are on IBM’s page for each command. Check it before you change a real system.</p></details>
-  <p id="cxcount" aria-live="polite"></p><div id="cxlist"></div></section>
+  <p id="cxcount" aria-live="polite"></p><p id="cxsaid" class="cxsr" aria-live="polite"></p><div id="cxlist"></div></section>
 <!-- CX-html end -->
   <section class="card" aria-label="Animation">
     <div class="stagewrap"><svg id="stage" viewBox="0 0 960 440" role="img"></svg></div>
@@ -914,12 +919,15 @@ const COMMANDS={id:'commands',t:'Command index',index:true,lead:'Every command o
 const CXKIND={r:['Only reads','r'],t:['Tests or collects files','r'],w:['Changes the system','w'],x:['Can remove data or access','f']},CXREQ={r:'Required',s:'Sometimes required',o:'Optional','':'Not stated'};
 const CXBY=new Map();CX.d.forEach(c=>{CXBY.set(c[0],c);const s=c[0].split(' ').pop();if(!CXBY.has(s))CXBY.set(s,c);});
 const CXSYN={lun:['lun','volume'],rename:['rename','name'],delete:['delete','remove'],remove:['remove','delete'],show:['show','list'],resize:['bigger','smaller'],expand:['expand','bigger'],shrink:['shrink','smaller'],raid:['raid','array'],nqn:['nqn'],failover:['failover','fail over','take over'],upgrade:['upgrade','update'],disk:['disk','drive']};
-const cxOf=cmd=>{const w=cmd.split(' ');return CXBY.get(w.slice(0,2).join(' '))||CXBY.get(w[0]);};
+const cxOf=cmd=>{const w=cmd.split(' ');return CXBY.get(w.slice(0,2).join(' '))||CXBY.get(/^(svc|sa)(info|task)$/.test(w[0])?w[1]:w[0]);};
+/* [prefix, name]: IBM's prefix for each command; '' where the command stands alone or IBM doesn't show one */
+const CXALONE=/^(svcconfig|svc_snap|svqueryclock|help|svcsearch|querycloudstoragecandidate)\b/,CXTASK=/^(ping|finderr)$/;
+const cxName=c=>{const m=/^((?:svc|sa)(?:info|task)) (.+)$/.exec(c[0]);return m?[m[1],m[2]]:[CXALONE.test(c[0])?'':c[3]==='r'&&!CXTASK.test(c[0])?'svcinfo':'svctask',c[0]];},cxFull=c=>cxName(c).join(' ').trim();
 const cxUses=new Map();let cxDrawn=false;
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
 function cxBody(c){const b=el('div','cxbody'),[name,,,kind,old,neu,std,page,args,forms]=c;
   if(kind==='x')b.append(el('p','cxwarn','Check the target twice. This command can remove data or access to it.'));
-  if(old)b.append(el('p','',old===2?'IBM has removed this command, so it is listed only to help you read old scripts.':'IBM marks this command as old. Don’t use it in new scripts.'));
+  if(old)b.append(el('p','',old===2?'IBM has removed this command, so it is listed only to help you read old scripts.':'IBM marks this command as old. Don’t use it in new scripts. If you do run it, include the prefix.'));
   if(forms>1)b.append(el('p','','IBM shows '+forms+' ways to write this command. “Sometimes required” means that it depends on which one you use.'));
   if(args.length){const t=el('table','cxargs'),h=el('tr');['Argument','What it does','Needed?'].forEach(x=>{const th=el('th','',x);th.scope='col';h.append(th);});const th=el('thead');th.append(h);const tb=el('tbody');
     args.forEach(([f,v,r,m,o])=>{const tr=el('tr'),a=el('td');if(f)a.append(el('code','cxflag',f));if(v)a.append(el('span','cxval',(f?'':'')+v.split(' | ').join(' | ')));const d=el('td','',CX.t[m]);if(o)d.append(el('strong','',' Old: avoid it.'));tr.append(a,d,el('td',r==='r'?'cxreq':'',CXREQ[r]));tb.append(tr);});t.append(th,tb);b.append(t);}
@@ -928,16 +936,20 @@ function cxBody(c){const b=el('div','cxbody'),[name,,,kind,old,neu,std,page,args
   const f=el('p','cxfoot'),a=el('a','','IBM docs');a.href='https://www.ibm.com/docs/en/SSF747R_9.2.0/storageflashsystem/cli/'+page;a.target='_blank';a.rel='noopener';f.append(a);
   const u=cxUses.get(c);if(u&&u.size){f.append(' · See it in use: ');[...u].forEach((T,i)=>{const l=el('a','',T.t);l.href='#'+T.id;if(i)f.append(', ');f.append(l);});}
   b.append(f);return b;}
-function cxRow(c){const d=el('details','cxrow'),s=el('summary');d.dataset.c=c[0];s.append(el('code','cxname',c[0]));const x=el('span','cxdesc',c[1]);s.append(x);
+function cxCopy(text){const b=el('button','cxcopy'),say=t=>{b.title=t;b.setAttribute('aria-label',t+' '+text);};b.type='button';let tm;
+  b.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><g class="i1"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v6A1.5 1.5 0 0 0 3.5 10.4"/></g><path class="i2" d="M3 8.5l3.5 3.5L13 4.5"/></svg>';say('Copy');
+  b.onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(text);}catch{const t=el('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();ok=document.execCommand('copy');t.remove();b.focus({preventScroll:true});}
+    say(ok?'Copied':'Could not copy');b.classList.toggle('ok',ok);$('cxsaid').textContent=(ok?'Copied ':'Could not copy ')+text;clearTimeout(tm);tm=setTimeout(()=>{say('Copy');b.classList.remove('ok');},1600);};return b;}
+function cxRow(c){const w=el('div','cxitem'),d=el('details','cxrow'),s=el('summary'),[pre,nm]=cxName(c),code=el('code','cxname');d.dataset.c=c[0];if(pre)code.append(el('span','cxpre',pre),' ');code.append(nm);s.append(code);const x=el('span','cxdesc',c[1]);s.append(x);
   const k=el('span','cxtags');k.append(el('span','kind '+CXKIND[c[3]][1],CXKIND[c[3]][0]));if(c[4])k.append(el('span','cxtag',c[4]===2?'Removed':'Old'));if(c[5])k.append(el('span','cxtag','New since 9.1.1'));s.append(k);
-  d.append(s);d.ontoggle=()=>{if(d.open&&d.children.length===1)d.append(cxBody(c));};return d;}
+  d.append(s);d.ontoggle=()=>{if(d.open&&d.children.length===1)d.append(cxBody(c));};w.append(cxCopy(cxFull(c)),d);return w;}
 function drawIndex(open){if(!cxDrawn){cxDrawn=true;TOPICS.forEach(T=>(T.steps?T.steps.flatMap(s=>s.cmd):T.cli.map(x=>x[0])).forEach(cmd=>{const c=/^(curl|scp|ssh|nvme|iscsiadm|multipath|rescan|mkfs|mkdir|mount|cat |xfs)/.test(cmd)?null:cxOf(cmd);if(c){if(!cxUses.has(c))cxUses.set(c,new Set());cxUses.get(c).add(T);}}));
     CX.c.map((c,i)=>[c,i]).sort((a,b)=>a[0].localeCompare(b[0],'en')).forEach(([c,i])=>{const o=el('option','',c+' ('+CX.d.filter(x=>x[2]===i).length+')');o.value=i;$('cxcat').append(o);});
     ['cxq','cxcat','cxkind','cxold'].forEach(id=>$(id).oninput=()=>{paintIndex();toResults('cxsec');});}
   if(open){$('cxq').value='';$('cxcat').value='';$('cxkind').value='';$('cxold').checked=true;}
   paintIndex();barSize();if(open){const c=cxOf(open),r=c&&[...document.querySelectorAll('.cxrow')].find(x=>x.dataset.c===c[0]);if(r){r.open=true;r.scrollIntoView({block:'start'});r.firstChild.focus({preventScroll:true});}}}
 function paintIndex(){const q=$('cxq').value.trim().toLowerCase(),cat=$('cxcat').value,kind=$('cxkind').value,old=$('cxold').checked,words=q.split(/\s+/).filter(Boolean);
-  const score=c=>{const n=c[0].toLowerCase(),s=n.split(' ').pop();if(!words.length)return 0;if(n===q||s===q)return 0;if(s.startsWith(q))return 1;if(n.includes(q))return 2;
+  const score=c=>{const n=cxFull(c).toLowerCase(),s=n.split(' ').pop();if(!words.length)return 0;if(n===q||s===q)return 0;if(s.startsWith(q))return 1;if(n.includes(q))return 2;
     const a=c[8].map(x=>x[0]).join(' ')+(c[6]&1?' -delim -nohdr':'')+(c[6]&2?' -filtervalue':''),dsc=c[1].toLowerCase();const has=(t,w)=>(CXSYN[w]||[w]).some(x=>t.includes(x)),all=n+' '+dsc+' '+CX.c[c[2]].toLowerCase()+' '+a+' '+c[8].map(x=>CX.t[x[3]]).join(' ').toLowerCase();if(q.startsWith('-'))return c[8].some(x=>x[0]===q)?3:a.includes(q)?4:9;return words.every(w=>has(n+' '+dsc,w))?3:words.every(w=>has(all,w))?4:9;};
   const hit=CX.d.map(c=>[score(c),c]).filter(([s,c])=>s<9&&(!cat||c[2]===+cat)&&(!kind||c[3]===kind)&&(old||!c[4]));
   if(q)hit.sort((a,b)=>a[0]-b[0]||a[1][0].split(' ').pop().localeCompare(b[1][0].split(' ').pop(),'en'));
