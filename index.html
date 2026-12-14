@@ -67,7 +67,9 @@ main.gl>section:not(#gloss):not(#cxsec),main.gl>.two,main.gl>.check{display:none
 #gcount{color:var(--muted);margin:12px 0} .gitem{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:4px 22px;padding:13px 18px;border-top:1px solid var(--line)} .gitem:first-child{border-top:0}
 .gitem dd{margin:0} .gitem dd p{margin:0 0 4px;max-width:72ch} .gitem .gnow{color:var(--ink);font-weight:600} .gitem .glinks{font-size:15px}
 @media (max-width:820px){.gitem{grid-template-columns:1fr} .lookup{margin:0 4px 8px;width:auto}}
-.group{font-size:13px;font-weight:600;color:var(--muted);margin:16px 10px 4px} .group:first-child{margin-top:0}
+/* section names: a band that stays at the top of the menu while you scroll; on phones, buttons above the tabs */
+.group{position:sticky;top:0;z-index:1;font-size:15px;font-weight:700;color:var(--accent);background:var(--sunk);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px -12px 6px;padding:9px 22px} .group:first-child{margin-top:0;border-top:0}
+#secs{display:none}
 .walk .caption{min-height:112px} .caption strong{display:block}
 #walk{border-top:1px solid var(--line)} #steps{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:14px 20px}
 #steps button{font:inherit;font-size:14px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;padding:5px 10px;cursor:pointer}
@@ -93,7 +95,7 @@ main.gl>section:not(#gloss):not(#cxsec),main.gl>.two,main.gl>.check{display:none
 .cxargs td:first-child{width:38%;overflow-wrap:anywhere} .cxargs th:last-child,.cxargs td:last-child{width:150px;padding-right:0} .cxflag{font:600 14px/1.5 var(--mono);margin-right:8px} .cxval{font:13.5px/1.5 var(--mono);color:var(--muted)} .cxreq{font-weight:600}
 @media (max-width:820px){.cxcopy{left:4px;top:4px;width:40px;height:40px;padding:11px} .cxbody{padding-left:18px} .cxrow summary{grid-template-columns:1fr} .cxtags{justify-content:flex-start;text-align:left;max-width:none} .cxargs thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden} .cxargs tr{display:block;border-top:1px solid var(--line);padding:8px 0} .cxargs td,.cxargs td:first-child,.cxargs td:last-child{display:block;width:auto;border:0;padding:2px 0}}
 /* search and filters stay in view */
-@media (min-width:821px){nav{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0} nav h1,.lookup{flex:none} #tabs{position:relative;flex:1;min-height:0;overflow-y:auto;margin:0 -12px;padding:4px 12px 22px;border-top:1px solid var(--line)}}
+@media (min-width:821px){nav{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0} nav h1,.lookup{flex:none} #tabs{position:relative;flex:1;min-height:0;overflow-y:auto;margin:0 -12px;padding:0 12px 22px;border-top:1px solid var(--line)}}
 .gbar{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -6px;padding:12px 6px;border-bottom:1px solid var(--line)}
 .cxrow,.cxrow summary,.gitem{scroll-margin-top:calc(var(--bar,80px) + 10px)}
 @media (max-width:820px){.gbar{padding:8px 6px;gap:8px} .gbar>label[for]{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden} .gbar input[type=search],.cxbar input[type=search]{flex:1 1 100%;max-width:none} .cxbar select{flex:1 1 0;min-width:0} .cxwide{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}}
@@ -121,14 +123,15 @@ main.gl>section:not(#gloss):not(#cxsec),main.gl>.two,main.gl>.check{display:none
 .wire{stroke:var(--line);stroke-width:2.5;fill:none} .wire.r{stroke:var(--read);fill:none} .wire.f{stroke:var(--fault);stroke-dasharray:5 6;fill:none} .wire.w{stroke:var(--write);fill:none} .wire.p{stroke:var(--parity);fill:none}
 @media (max-width:820px){
   .app{display:block} nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 10px}
-  [role=tablist]{display:flex;overflow-x:auto;gap:4px;padding:4px;align-items:center} .group,.group:first-child{margin:0 4px 0 10px;white-space:nowrap} [role=tab]{width:auto;white-space:nowrap}
+  #secs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 4px} #secs button{font:inherit;font-size:14.5px;font-weight:600;line-height:1.25;min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--sunk);color:var(--ink);cursor:pointer} #secs button[aria-current]{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--surface)}
+  [role=tablist]{position:relative;display:flex;overflow-x:auto;gap:6px;margin-top:8px;padding:6px 4px;align-items:center} .group,[role=tab].away{display:none} [role=tab]{flex:none;width:auto;white-space:nowrap;min-height:40px;padding:7px 12px;border:1px solid var(--line)} [role=tab][aria-selected=true]{border-color:var(--accent)}
   .two{grid-template-columns:1fr;gap:22px} .util{margin-left:0} h2{font-size:25px}
 }
 </style>
 </head>
 <body>
 <div class="app">
-<nav aria-label="Storage concepts"><h1>Storage concepts for FlashSystem</h1><button class="btn lookup" id="lookup">Look up a word</button><div role="tablist" id="tabs"></div></nav>
+<nav aria-label="Storage concepts"><h1>Storage concepts for FlashSystem</h1><button class="btn lookup" id="lookup">Look up a word</button><div id="secs" role="group" aria-label="Sections"></div><div role="tablist" id="tabs"></div></nav>
 <main id="panel" role="tabpanel" tabindex="-1">
   <h2 id="title"></h2><p class="lead" id="lead"></p>
   <section id="gloss" hidden><div class="gbar"><label for="gq">Search</label><input id="gq" type="search" autocomplete="off" placeholder="For example: LUN, Storwize, RPO"><label class="gold"><input id="gold" type="checkbox"> Old names only</label></div><p id="gcount" aria-live="polite"></p><dl id="glist" class="card"></dl></section>
@@ -5490,9 +5493,11 @@ function show(i,focus){cur=i;const T=TOPICS[i];$('title').textContent=T.t;$('lea
   $('clihead').textContent=T.steps?'All commands from this walkthrough':'On the FlashSystem CLI';
   $('cmds').replaceChildren(...(T.cli||T.steps.flatMap((s,j)=>s.cmd.map(c=>[c,'Step '+(j+1)+': '+s.h+(s.on?' (on '+s.on+')':'')+'.',docFor(c)]))).map(cmdRow));$('q').textContent='Check yourself: '+T.q;$('a').textContent=T.a;$('q').parentElement.open=false;
   const n=TOPICS[(i+1)%TOPICS.length];$('next').textContent=(i+1<TOPICS.length?'Next: ':'Back to the start: ')+n.t;
-  document.querySelectorAll('[role=tab]').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;if(j===i){$('panel').setAttribute('aria-labelledby',b.id);if(focus)b.focus();if(innerWidth<=820)b.parentElement.scrollLeft=b.offsetLeft-20;else{const n=$('tabs'),y=b.offsetTop;if(y<n.scrollTop||y+50>n.scrollTop+n.clientHeight)n.scrollTop=y-120;}}});
+  const sec=SEC[i];[...$('secs').children].forEach((b,k)=>k===sec?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+  document.querySelectorAll('[role=tab]').forEach((b,j)=>{b.classList.toggle('away',SEC[j]!==sec);b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;if(j===i){$('panel').setAttribute('aria-labelledby',b.id);if(focus)b.focus();if(innerWidth<=820)b.parentElement.scrollLeft=b.offsetLeft-20;else{const n=$('tabs'),y=b.offsetTop;if(y-44<n.scrollTop||y+50>n.scrollTop+n.clientHeight)n.scrollTop=y-120;}}});
   mount();try{history.replaceState(null,'','#'+T.id);}catch{}}
-TOPICS.forEach((T,i)=>{const gl=!i?'Core ideas':T===FEATURES[0]?'FlashSystem features':T===RUNNING[0]?'Running a FlashSystem':T===STORY?'Put it together':'';if(gl){const g=document.createElement('div');g.className='group';g.setAttribute('role','presentation');g.textContent=gl;$('tabs').append(g);}const b=document.createElement('button');b.setAttribute('role','tab');b.id='tab-'+T.id;b.setAttribute('aria-controls','panel');b.textContent=T.t;b.onclick=()=>show(i);$('tabs').append(b);});
+const SEC=[]; // section number of each tab
+TOPICS.forEach((T,i)=>{const gl=!i?'Core ideas':T===FEATURES[0]?'FlashSystem features':T===RUNNING[0]?'Running a FlashSystem':T===STORY?'Put it together':'';if(gl){const g=document.createElement('div');g.className='group';g.setAttribute('role','presentation');g.textContent=gl;$('tabs').append(g);const q=document.createElement('button');q.textContent=gl;q.onclick=()=>show(i);$('secs').append(q);}SEC.push($('secs').children.length-1);const b=document.createElement('button');b.setAttribute('role','tab');b.id='tab-'+T.id;b.setAttribute('aria-controls','panel');b.textContent=T.t;b.onclick=()=>show(i);$('tabs').append(b);});
 $('tabs').onkeydown=e=>{const n=TOPICS.length,k={ArrowDown:cur+1,ArrowRight:cur+1,ArrowUp:cur-1,ArrowLeft:cur-1,Home:0,End:n-1}[e.key];if(k==null)return;e.preventDefault();show((k+n)%n,true);};
 $('pause').onclick=()=>pauseTo(!paused);$('speed').onchange=e=>speed=+e.target.value;$('reset').onclick=mount;$('lookup').onclick=()=>{show(TOPICS.length-1);scrollTo(0,0);$('gq').value='';$('gold').checked=false;drawGloss();$('gq').focus();};$('next').onclick=()=>{show((cur+1)%TOPICS.length);scrollTo(0,0);$('panel').focus({preventScroll:true});};
 const cxHash=()=>{const m=/^#commands\/(.+)$/.exec(location.hash);if(!m)return false;const c=decodeURIComponent(m[1]);show(TOPICS.indexOf(COMMANDS));drawIndex(c);try{history.replaceState(null,'','#commands/'+encodeURIComponent(c));}catch{}return true;};
