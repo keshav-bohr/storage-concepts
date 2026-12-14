@@ -1,0 +1,5 @@
+// Frames taken in the middle of animations. node test/mid.mjs tab:step:ms,ms ...   ("tab:1" starts from the opening shot)
+import P from 'puppeteer-core';const here=new URL('.',import.meta.url).pathname;
+const b=await P.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']});const p=await b.newPage();const e=[];p.on('pageerror',x=>e.push(x.message));await p.setViewport({width:1360,height:1000});const W=ms=>new Promise(r=>setTimeout(r,ms));
+for(const a of process.argv.slice(2)){const[T,s,ms]=a.split(':');await p.goto('about:blank');await p.goto('file://'+here+'../../index.html#'+T);await W(700);const el=await p.$('#s3');if(+s>1)await p.evaluate(i=>goStep(i),+s-2);await W(300);const t=Date.now();p.evaluate(i=>{goStep(i);},+s-1);for(const m of ms.split(',').map(Number)){await W(Math.max(0,m-(Date.now()-t)));await el.screenshot({path:`${here}out/mid-${T}-${s}-${m}.png`});}}
+console.log('ERR',e);await b.close();
